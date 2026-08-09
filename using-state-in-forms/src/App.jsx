@@ -1,8 +1,9 @@
 import { useState } from "react"
 import'./App.css'
-import './components/Button.jsx'
+import Input from "./input/Input.jsx";
+import Button from './input/Button.jsx'
 
-function UserForm() {
+function App() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -10,36 +11,34 @@ function UserForm() {
     });
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { id, value } = e.target;
     console.log('Updating ${name}:', value);
     setFormData((prevData) => ({
       ...prevData,
-      [name]: value,
+      [id]: value,
     }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
+    
     if (!formData.name || !formData.email || !formData.feedback) {
       alert("Please fill out all fields.");
       return;
     } else {
-      setFormData({name: "", email: "", feedback: ""});
-      alert("Feedback submitted successfully!")
-    };
+      setFormData({name: "", email: "", feedback:""})
+    }
   };
 
    return (
-    <>
+    <div className = "form">
       <h1>Feedback Form</h1>
-      <form onSubmit={handleSubmit}>
+      <form>
          <label>
               Name: 
-              <input
-                type="text"
-                name="Full Name"
+              <Input
                 id="name"
+                type="text"
                 value={formData.name}
                 onChange={handleChange}
               />
@@ -47,10 +46,9 @@ function UserForm() {
           <br />
           <label>
               Email: 
-              <input
-                type="email"
-                name="Email"
+              <Input
                 id="email"
+                type="email"
                 value={formData.email}
                 onChange={handleChange}             
               />
@@ -58,16 +56,25 @@ function UserForm() {
           <br />
           <label>
               Feedback: 
-              <input
-                type="textarea"
-                name="Feedback"
+              <Input
                 id="feedback"
+                type="textarea"
                 value={formData.feedback}
                 onChange={handleChange}
               />
           </label>
+          <br />
+          <label>
+            <Button
+              id={`submit-event-${event.id}`}
+              type="submit"
+              label="Submit"
+              classes="submit-feeback-button"
+              handleClick={handleSubmit}
+            />
+            </label>
       </form>
-    </>
+      </div>
   )
 }
 
